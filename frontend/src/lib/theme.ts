@@ -55,6 +55,13 @@ export const inputStyle: CSSProperties = {
   boxSizing: "border-box",
 };
 
+export const labelStyle: CSSProperties = {
+  display: "block",
+  marginBottom: "0.375rem",
+  fontSize: "0.875rem",
+  color: colors.muted,
+};
+
 export const buttonPrimary: CSSProperties = {
   padding: "0.625rem 1.25rem",
   borderRadius: 8,
