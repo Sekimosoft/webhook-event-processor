@@ -1,5 +1,15 @@
 # Webhook Event Processor
 
+### English walkthrough
+
+[Open the sample](https://webhook-event-processor-web.onrender.com/) · Mock events and handlers · No external delivery.
+
+1. Process Success, then Duplicate.
+2. Choose Retryable failure and process it.
+3. Replay the event and inspect the outcome.
+
+Use fictional data only. On a cold start, wait for the service to wake up and retry once. No sign-up required.
+
 **Receive events safely — validate, deduplicate, route, and replay without losing auditability.**
 
 A portfolio demo by [Sekimosoft](https://sekimosoft.com) from the BizDXAI platform.
@@ -30,7 +40,7 @@ Operators need **validation before processing**, **idempotent dedup**, **clear r
 
 ## 3. Live demo
 
-**URL:** _(Deploy via Render Blueprint — see [Deploy](#deploy-render) below)_
+**URL:** https://webhook-event-processor-web.onrender.com/
 
 **10-second pitch:** Events arrive → validated → deduplicated → routed to a mock handler → timeline returned. Failed retryable events can be replayed from the UI.
 
