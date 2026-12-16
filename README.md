@@ -1,5 +1,9 @@
 # Webhook Event Processor
 
+## V2 · Webhook Event Processor
+
+Load a batch, process it twice to test duplicate detection, then retry a failed event. Routes and timelines are local. API walkthrough data can reset on server restart. Use fictional records only. This workspace runs in the browser and persists in localStorage across normal restarts. Tabs must reload after a conflicting edit. Clearing site data removes local records. No account, cross-device sync or shared storage. Export before restoring samples. All rates and timings are calculated from local operations. The separate API walkthrough retains the existing backend and Japanese interface.
+
 ### English walkthrough
 
 [Open the sample](https://webhook-event-processor-web.onrender.com/) · Mock events and handlers · No external delivery.
