@@ -68,7 +68,7 @@ export function dispatch(
   };
 }
 export function ingest(raw: string, routes: Routes, events: EventRow[]) {
-  const x = JSON.parse(raw),
+  const x = parseJson(raw),
     batch: unknown[] = Array.isArray(x) ? x : [x];
   if (!batch.length) throw Error("Provide at least one event");
   const seen = new Set(events.map((e) => e.eventId)),
@@ -121,4 +121,8 @@ export function seed() {
     routes,
     events: ingest(JSON.stringify(examples()), routes, []).events,
   };
+}
+
+function parseJson(value:string){
+  try {return JSON.parse(value)} catch {throw Error("Invalid JSON")}
 }

@@ -1,4 +1,5 @@
 "use client";
+import {useCopy} from "@/lib/workspace-ja";
 import { useState } from "react";
 import { Exports, Field, Metrics, pretty, pct, useStore } from "./kit";
 import {
@@ -11,6 +12,7 @@ import {
   type EventRow,
 } from "./engine";
 export default function Workspace() {
+  const tr=useCopy();
   const { state, save, fail, panel } = useStore("events.v2", seed);
   const [raw, set] = useState(
       pretty({
@@ -86,33 +88,26 @@ export default function Workspace() {
       />
       <div className="grid">
         <section>
-          <h2>Event intake</h2>
+          <h2>{tr("Event intake")}</h2>
           <label>
-            JSON event or array
-            <textarea
+            {tr("JSON event or array")} <textarea
               rows={8}
               value={raw}
               onChange={(e) => set(e.target.value)}
             />
           </label>
           <div className="bar">
-            <button onClick={process}>Process events</button>
+            <button onClick={process}>{tr("Process events")}</button>
             <button className="light" onClick={() => set(pretty(examples()))}>
-              Load sample batch
-            </button>
+              {tr("Load sample batch")} </button>
           </div>
           <p className="hint">
-            Paste a JSON array for bulk intake. Duplicate IDs are skipped. Set
-            payload.demoMode to “retry” for a temporary failure or “blocked” for
-            a permanent rejection.
-          </p>
+            {tr("Paste a JSON array for bulk intake. Duplicate IDs are skipped. Set payload.demoMode to “retry” for a temporary failure or “blocked” for a permanent rejection.")} </p>
         </section>
         <section>
-          <h2>Routing rules</h2>
+          <h2>{tr("Routing rules")}</h2>
           <p className="hint">
-            Changes apply to new events, retries and explicit replays. Resume a
-            paused route and process queued events individually.
-          </p>
+            {tr("Changes apply to new events, retries and explicit replays. Resume a paused route and process queued events individually.")} </p>
           {types.map((t) => (
             <div key={t} className="row">
               <Field
@@ -129,7 +124,7 @@ export default function Workspace() {
       </div>
       <section>
         <div className="pair">
-          <h2>Event stream</h2>
+          <h2>{tr("Event stream")}</h2>
           <button
             className="light"
             onClick={() => {
@@ -138,7 +133,7 @@ export default function Workspace() {
               query("");
             }}
           >
-            Failed events ({events.filter((e) => e.status === "Failed").length})
+            {tr("Failed events (")}{events.filter((e) => e.status === "Failed").length}{tr("Failed events (").endsWith("（")?"）":")"}
           </button>
         </div>
         <div className="fields">
@@ -161,10 +156,10 @@ export default function Workspace() {
           <div className="row" key={e.eventId}>
             <div className="pair">
               <b>
-                {e.eventType} → {e.handler}
+                {e.eventType} → {tr(e.handler)}
               </b>
               <b className={e.status === "Success" ? "ok" : "bad"}>
-                {e.status} {e.reason}
+                {tr(e.status)} {e.reason && tr(e.reason)}
               </b>
             </div>
             <div className="pair">
@@ -182,23 +177,21 @@ export default function Workspace() {
                       repeat(e, e.status === "Queued" ? "Resume" : "Retry")
                     }
                   >
-                    {e.status === "Queued" ? "Resume" : "Retry"}
+                    {tr(e.status === "Queued" ? "Resume" : "Retry")}
                   </button>
                 )}
                 <button className="light" onClick={() => repeat(e, "Replay")}>
-                  Replay
-                </button>
+                  {tr("Replay")} </button>
               </div>
             </div>
             <details>
-              <summary>Timeline · {e.history.length} attempts</summary>
+              <summary>{tr("Timeline ·")} {e.history.length} {tr("attempts")}</summary>
               <pre>{pretty(e.payload)}</pre>
               <ol>
                 {e.history.map((h, i) => (
                   <li key={i}>
-                    {h.at} · {h.action} → {h.handler} · {h.result} ·{" "}
-                    {h.ms.toFixed(3)} ms
-                  </li>
+                    {h.at} · {tr(h.action)} → {tr(h.handler)} · {tr(h.result)} ·{" "}
+                    {h.ms.toFixed(3)} {tr("ms")} </li>
                 ))}
               </ol>
             </details>

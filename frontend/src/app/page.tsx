@@ -1,4 +1,5 @@
 "use client";
+import {useCopy} from "@/lib/workspace-ja";
 import { useState } from "react";
 import { HomePage } from "@/components/HomePage";
 import { useLocale } from "@/lib/locale-context";
@@ -7,15 +8,15 @@ import Workspace from "./Workspace";
 import "./workbench.css";
 
 export default function Page() {
+  const tr=useCopy();
   const { locale } = useLocale();
   const [classic, setClassic] = useState(false);
-  if (locale === "ja" || classic)
+  if (classic)
     return (
       <>
         <div className="bench">
-          <button onClick={() => setClassic(false)} hidden={locale === "ja"}>
-            ← Business workspace
-          </button>
+          <button onClick={() => setClassic(false)}>
+            {tr("← Business workspace")} </button>
         </div>
         <HomePage />
       </>
@@ -24,44 +25,34 @@ export default function Page() {
     <main className="bench">
       <nav>
         <b>
-          <span className="logo">S</span> Sekimosoft / Operations
-        </b>
+          <span className="logo">S</span> {tr("Sekimosoft / Operations")} </b>
         <div className="bar">
           <button className="light" onClick={() => setClassic(true)}>
-            API walkthrough
-          </button>
+            {tr("API walkthrough")} </button>
           <LanguageToggle />
         </div>
       </nav>
       <header>
-        <small>INTERACTIVE DEMO　 /　 V2</small>
-        <h1>Webhook Event Processor</h1>
+        <small>{tr("INTERACTIVE DEMO / V2")}</small>
+        <h1>{tr("Webhook Event Processor")}</h1>
         <p>
-          Load a batch, process it twice to test duplicate detection, then retry
-          a failed event.
-        </p>
+          {tr("Load a batch, process it twice to test duplicate detection, then retry a failed event.")} </p>
         <div className="bar">
-          <strong>Synthetic data only</strong>
-          <strong>Mock handlers</strong>
-          <strong>Browser-local storage</strong>
+          <strong>{tr("Synthetic data only")}</strong>
+          <strong>{tr("Mock handlers")}</strong>
+          <strong>{tr("Browser-local storage")}</strong>
         </div>
       </header>
       <p className="hint">
-        Use fictional data only. Local changes survive a normal browser restart
-        on this device. Clearing site data or closing a private session removes
-        them. No shared database or sync. The API walkthrough is separate.
-        Routes and timelines are local. API walkthrough data can reset on server
-        restart.
-      </p>
+        {tr("Use fictional data only. Local changes survive a normal browser restart on this device. Clearing site data or closing a private session removes them. No shared database or sync. The API walkthrough is separate. Routes and timelines are local. API walkthrough data can reset on server restart.")} </p>
       <Workspace />
       <footer>
-        <a href="https://sekimosoft.com/">← Back to Sekimosoft</a>
+        <a href={locale==="ja"?"https://sekimosoft.com/ja":"https://sekimosoft.com/"}>{tr("← Back to Sekimosoft")}</a>
         <a href="https://github.com/Sekimosoft/webhook-event-processor">
           GitHub ↗
         </a>
-        <a href="https://sekimosoft.com/contact/project">
-          Discuss Your Project →
-        </a>
+        <a href={locale==="ja"?"https://sekimosoft.com/ja/contact/project":"https://sekimosoft.com/contact/project"}>
+          {tr("Discuss Your Project →")} </a>
       </footer>
     </main>
   );

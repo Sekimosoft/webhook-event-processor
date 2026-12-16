@@ -1,5 +1,6 @@
 "use client";
 
+import {useCopy} from "@/lib/workspace-ja";
 import { useEffect, useState } from "react";
 import { ExecutionResultPanel } from "@/components/ExecutionResultPanel";
 import { LanguageToggle } from "@/components/LanguageToggle";
@@ -16,6 +17,7 @@ import { buttonPrimary, colors, inputStyle, labelStyle, layout } from "@/lib/the
 import type { EventEnvelope, ProcessEventResponse, SampleScenario } from "@/types";
 
 export function HomePage() {
+  const tr=useCopy();
   const { locale } = useLocale();
   const t = getMessages(locale);
 
@@ -129,11 +131,11 @@ export function HomePage() {
             {t.description}
           </p>
         </header>
-        {locale === "en" && (
-          <aside className="demoGuide" aria-label="Sample instructions">
-            <strong>Mock events and handlers · No external delivery.</strong>
-            <p>Try it in 3 steps · No sign-up required</p>
-            <ol><li>Process Success, then Duplicate.</li><li>Choose Retryable failure and process it.</li><li>Replay the event and inspect the outcome.</li></ol>
+        {(
+          <aside className="demoGuide" aria-label={tr("Sample instructions")}>
+            <strong>{tr("Mock events and handlers · No external delivery.")}</strong>
+            <p>{tr("Try it in 3 steps · No sign-up required")}</p>
+            <ol><li>{tr("Process Success, then Duplicate.")}</li><li>{tr("Choose Retryable failure and process it.")}</li><li>{tr("Replay the event and inspect the outcome.")}</li></ol>
             <div role="status">{loadingAny || (!scenarios.length && !error) ? "Working… The sample service may take a minute to start." : error ? "If the service is starting, wait a moment and retry." : "Use fictional data only."}</div>
           </aside>
         )}
@@ -142,8 +144,8 @@ export function HomePage() {
           <section style={layout.card}>
             <h2 style={{ margin: "0 0 1rem", fontSize: "1.125rem" }}>{t.sectionScenario}</h2>
             {scenarios.length === 0 && (error
-              ? <button type="button" style={buttonPrimary} onClick={() => setAttempt(n => n + 1)}>Retry</button>
-              : <p role="status">Loading sample events…</p>)}
+              ? <button type="button" style={buttonPrimary} onClick={() => setAttempt(n => n + 1)}>{tr("Retry")}</button>
+              : <p role="status">{tr("Loading sample events…")}</p>)}
             <ScenarioSelector
               scenarios={scenarios}
               selectedId={selectedId}
@@ -193,16 +195,16 @@ export function HomePage() {
         )}
         {error && (
           <p style={{ marginTop: "1rem", color: colors.danger }} role="alert">
-            {error}
+            {tr(error)}
           </p>
         )}
 
-        {locale === "en" && (
-          <nav className="demoLinks" aria-label="Project resources">
-            <span>Technology Stack · Next.js, TypeScript, Python, FastAPI</span>
+        {(
+          <nav className="demoLinks" aria-label={tr("Project resources")}>
+            <span>{tr("Technology Stack · Next.js, TypeScript, Python, FastAPI")}</span>
             <a href="https://github.com/Sekimosoft/webhook-event-processor">GitHub</a>
-            <a href="https://sekimosoft.com/">Back to Sekimosoft</a>
-            <a href="https://sekimosoft.com/contact/project">Discuss Your Project</a>
+            <a href={locale==="ja"?"https://sekimosoft.com/ja":"https://sekimosoft.com/"}>{tr("Back to Sekimosoft")}</a>
+            <a href={locale==="ja"?"https://sekimosoft.com/ja/contact/project":"https://sekimosoft.com/contact/project"}>{tr("Discuss Your Project")}</a>
           </nav>
         )}
         <footer style={{ marginTop: "2.5rem", color: colors.muted, fontSize: "0.875rem" }}>
