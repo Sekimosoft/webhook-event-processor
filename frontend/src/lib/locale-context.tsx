@@ -17,14 +17,17 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const lang=new URLSearchParams(location.search).get("lang");
-    const stored=lang==="ja"||lang==="en"?lang:localStorage.getItem(STORAGE_KEY);
+    let stored=lang;
+    if (lang !== "ja" && lang !== "en") {
+      try { stored=localStorage.getItem(STORAGE_KEY); } catch { stored=null; }
+    }
     if (stored === "en" || stored === "ja") setLocaleState(stored);
   }, []);
 
   function setLocale(next: Locale) {
     setLocaleState(next);
     const url=new URL(window.location.href); url.searchParams.set("lang",next); window.history.replaceState(window.history.state,"",url);
-    localStorage.setItem(STORAGE_KEY, next);
+    try { localStorage.setItem(STORAGE_KEY, next); } catch { /* URL retains the selection */ }
   }
 
   useEffect(()=>{document.documentElement.lang=locale},[locale]);
