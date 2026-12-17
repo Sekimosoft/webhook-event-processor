@@ -1,4 +1,5 @@
 "use client";
+import { PilotInvite } from "@/components/PilotInvite";
 import {useCopy} from "@/lib/workspace-ja";
 import { useState } from "react";
 import { HomePage } from "@/components/HomePage";
@@ -46,6 +47,7 @@ export default function Page() {
       <p className="hint">
         {tr("Use fictional data only. Local changes survive a normal browser restart on this device. Clearing site data or closing a private session removes them. No shared database or sync. The API walkthrough is separate. Routes and timelines are local. API walkthrough data can reset on server restart.")} </p>
       <Workspace />
+      <PilotInvite />
       <footer>
         <a href={locale==="ja"?"https://sekimosoft.com/ja":"https://sekimosoft.com/"}>{tr("← Back to Sekimosoft")}</a>
         <a href="https://github.com/Sekimosoft/webhook-event-processor">

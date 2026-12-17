@@ -1,5 +1,6 @@
 "use client";
 
+import { PilotInvite } from "@/components/PilotInvite";
 import {useCopy} from "@/lib/workspace-ja";
 import { useEffect, useState } from "react";
 import { ExecutionResultPanel } from "@/components/ExecutionResultPanel";
@@ -207,6 +208,7 @@ export function HomePage() {
             <a href={locale==="ja"?"https://sekimosoft.com/ja/contact/project":"https://sekimosoft.com/contact/project"}>{tr("Discuss Your Project")}</a>
           </nav>
         )}
+        <PilotInvite />
         <footer style={{ marginTop: "2.5rem", color: colors.muted, fontSize: "0.875rem" }}>
           {t.footer}
         </footer>
